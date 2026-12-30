@@ -1,0 +1,25 @@
+# Serendib
+
+Can monthly arrivals from each source market help a Sri Lankan tour operator plan two months ahead? The first step is to check how the Sri Lanka Tourism Development Authority (SLTDA) records tourist arrivals.
+
+## Data source
+
+Use the 2022 Excel edition of [Tourist Arrivals from All Countries](https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries), published by SLTDA. Save the [2022 workbook](https://www.sltda.gov.lk/storage/common_media/Tourist%20Arrivals%20All%20Countries%20-%202022%28Jan%20-%20Dec%29862066154.xlsx) as `data/raw/2022.xlsx` if it is missing. Git ignores the original file. The [PDF edition](https://www.sltda.gov.lk/storage/common_media/Tourist%20Arrivals%20All%20Countries%20-%202022%28Jan%20-%20Dec%29585362286.pdf) gives a second way to check the published figures.
+
+## Run the inspection
+
+Use Python 3.12. In Windows PowerShell, open the project folder and run these commands.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe inspect_2022.py
+```
+
+The script reads numbered country rows and skips repeated headings. It compares the sum of the annual country totals with the published national total. It lists blank monthly cells separately and leaves the source file unchanged.
+
+Matching annual figures do not establish that every monthly value is correct. A useful next check is to compare each month's country counts with its published total.
+
+## Tools and assistance
+
+The inspection uses [Python](https://docs.python.org/3.12/) and [openpyxl](https://openpyxl.readthedocs.io/en/stable/). OpenAI ChatGPT helped prepare the initial inspection script, run checks and draft this README.
