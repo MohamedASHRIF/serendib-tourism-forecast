@@ -23,3 +23,16 @@ Matching annual figures do not establish that every monthly value is correct. A 
 ## Tools and assistance
 
 The inspection uses [Python](https://docs.python.org/3.12/) and [openpyxl](https://openpyxl.readthedocs.io/en/stable/). OpenAI ChatGPT helped prepare the initial inspection script, run checks and draft this README.
+
+## Forecasting dataset
+
+[Model dataset](https://github.com/MohamedASHRIF/serendib-tourism-forecast/blob/main/data/processed/model_table.csv)
+
+[Data card](data/processed/FEATURES.md)
+
+[Exploratory analysis](analysis/README.md)
+
+Run `python build_features.py` after cleaning the data.
+
+The script builds 18 input features for each of 51 source groups,
+using observations available two months before the forecast month.
