@@ -1,48 +1,17 @@
 """Summarise Sri Lanka's monthly arrivals from the cleaned SLTDA snapshot."""
 
-import csv
-from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data" / "processed"
+from arrival_data import ROOT, load_arrivals, save_csv
+
 OUTPUT = ROOT / "analysis"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 YEARS = range(2022, 2027)
 FULL_YEARS = range(2022, 2026)
 
 
-def read_table(path):
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
-
-
 def save_table(name, rows):
-    with (OUTPUT / name).open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys(), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def load_arrivals():
-    """Keep one dictionary of market counts for each reporting month."""
-    data = {}
-    for row in read_table(DATA / "country_month.csv"):
-        date, market = row["month"], row["market"]
-        counts = data.setdefault(date, {})
-        value = int(row["arrivals"])
-        if market in counts or value < 0:
-            raise ValueError(f"Duplicate or invalid count for {market}, {date}")
-        counts[market] = value
-
-    published = {r["month"]: int(r["published"]) for r in read_table(DATA / "monthly_audit.csv")}
-    expected = {f"{y}-{m:02d}" for y in YEARS for m in range(1, 13)} - {"2026-12"}
-    if set(data) != expected or set(published) != expected:
-        raise ValueError("Expected all months from January 2022 to November 2026.")
-    for date, counts in data.items():
-        if sum(counts.values()) != published[date]:
-            raise ValueError(f"Total mismatch for {date}. Check the cleaning output.")
-    return data
+    save_csv(OUTPUT / name, rows)
 
 
 def percent_change(current, previous):
