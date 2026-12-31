@@ -3,6 +3,7 @@
 from collections import defaultdict
 
 import numpy as np
+import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
 
@@ -102,7 +103,8 @@ def fold_predictions(train, valid, learners, rules):
     predictions = {}
     for name, key in rules.items():
         predictions[name, "rule", 0.0] = column(valid, key)
-    x_train, x_valid = inputs(train), inputs(valid)
+    x_train = pd.DataFrame(inputs(train), columns=FEATURES)
+    x_valid = pd.DataFrame(inputs(valid), columns=FEATURES)
     target = response(train)
     for name, settings, estimator in learners:
         # A fresh pipeline ensures the scaler also sees training data only.
