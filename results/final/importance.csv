@@ -1,0 +1,7 @@
+group,predictors,repeats,original_MAE,mean_MAE_change,std_MAE_change
+Market growth,recent_yoy latest_yoy short_change recent_vs_level,25,754.9734068078478,49.72827762724998,9.593204888359153
+Calendar,season_sin season_cos days,25,754.9734068078478,35.50362929562744,7.218378137534492
+Seasonal pattern,year_ago_vs_level prior_season_step,25,754.9734068078478,26.363101037564316,11.1231820858025
+National trend,national_yoy national_short_change national_season_step,25,754.9734068078478,22.700353056916992,6.604969218485686
+Volatility,volatility,25,754.9734068078478,19.29531653061684,4.404050335148205
+Market size,log_latest log_recent log_year_ago log_level log_share,25,754.9734068078478,5.102821083077447,4.190737594265416

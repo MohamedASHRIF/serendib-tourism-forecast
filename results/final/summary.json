@@ -1,0 +1,24 @@
+{
+  "selection": {
+    "validation_rank": 1,
+    "method": "Extra Trees",
+    "settings": "depth=12 leaf=3",
+    "weight": 0.5,
+    "validation_n": 816,
+    "validation_MAE": 630.9198131969438,
+    "selected": true
+  },
+  "training_end": "2025-11",
+  "training_rows": 1581,
+  "test_start": "2026-01",
+  "test_end": "2026-11",
+  "test_rows": 561,
+  "lowest_test_MAE_method": "Ridge",
+  "MAE_reduction_pct": 10.290499695164279,
+  "deployment_end": "2026-11",
+  "deployment_rows": 2193,
+  "forecast_month": "2027-01",
+  "national_forecast": 261180.09672669313,
+  "same_month_last_year": 277327,
+  "change_pct": -5.822333661456291
+}
