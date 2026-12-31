@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "processed"
+RESULTS = ROOT / "results"
 
 
 def read_table(path):
@@ -15,6 +16,7 @@ def read_table(path):
 def save_csv(path, rows):
     if not rows:
         raise ValueError(f"No rows to save in {path.name}.")
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
