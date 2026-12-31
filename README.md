@@ -36,3 +36,45 @@ Run `python build_features.py` after cleaning the data.
 
 The script builds 18 input features for each of 51 source groups,
 using observations available two months before the forecast month.
+
+## Baseline evaluation
+
+The project now compares five forecasting baselines:
+
+- Latest observed count
+- Same month last year
+- Seasonal blend
+- Ridge regression
+- Random Forest regression
+
+Models are evaluated across four chronological validation windows, with January to November 2026 reserved for final testing.
+
+```powershell
+python -m pip install -r requirements.txt
+python train_baselines.py
+python -m unittest discover -s tests -v
+```
+
+- [Baseline analysis](analysis/BASELINES.md)
+- [Baseline metrics](results/baselines/metrics.csv)
+
+## Baseline evaluation
+
+The project now compares five forecasting baselines:
+
+- Latest observed count
+- Same month last year
+- Seasonal blend
+- Ridge regression
+- Random Forest regression
+
+Models are evaluated across four chronological validation windows, with January to November 2026 reserved for final testing.
+
+```powershell
+python -m pip install -r requirements.txt
+python train_baselines.py
+python -m unittest discover -s tests -v
+```
+
+- [Baseline analysis](analysis/BASELINES.md)
+- [Baseline metrics](results/baselines/metrics.csv)
