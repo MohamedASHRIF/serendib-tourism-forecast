@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
+MODELS = ROOT / "models"
 
 
 def read_table(path):
