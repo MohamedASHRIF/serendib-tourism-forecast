@@ -78,3 +78,24 @@ python -m unittest discover -s tests -v
 
 - [Baseline analysis](analysis/BASELINES.md)
 - [Baseline metrics](results/baselines/metrics.csv)
+
+## Advanced model validation
+
+The project adds three gradient-boosted and randomized tree regressors:
+
+- Extra Trees Regressor
+- CatBoost Regressor
+- LightGBM Regressor
+
+These models are compared against the five existing baselines using the same four chronological validation windows. January–November 2026 remains reserved for final testing.
+
+```powershell
+python -m pip install -r requirements-eda.txt
+python train_baselines.py
+python train_advanced.py
+python -m unittest discover -s tests -v
+```
+
+- [Advanced models analysis](analysis/ADVANCED_MODELS.md)
+- [Advanced model comparison](results/advanced/comparison.csv)
+- [Advanced model comparison chart](results/advanced/comparison.png)
