@@ -67,6 +67,11 @@ def inputs(rows):
     return x
 
 
+def feature_frame(rows):
+    """Return named predictors for validation and forecasting."""
+    return pd.DataFrame(inputs(rows), columns=FEATURES)
+
+
 def response(rows):
     # Fit the signed log difference from the seasonal starting estimate.
     return np.log((column(rows, "actual") + OFFSET) / (column(rows, "anchor") + OFFSET))
@@ -103,8 +108,8 @@ def fold_predictions(train, valid, learners, rules):
     predictions = {}
     for name, key in rules.items():
         predictions[name, "rule", 0.0] = column(valid, key)
-    x_train = pd.DataFrame(inputs(train), columns=FEATURES)
-    x_valid = pd.DataFrame(inputs(valid), columns=FEATURES)
+    x_train = feature_frame(train)
+    x_valid = feature_frame(valid)
     target = response(train)
     for name, settings, estimator in learners:
         # A fresh pipeline ensures the scaler also sees training data only.
