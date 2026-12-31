@@ -99,3 +99,17 @@ python -m unittest discover -s tests -v
 - [Advanced models analysis](analysis/ADVANCED_MODELS.md)
 - [Advanced model comparison](results/advanced/comparison.csv)
 - [Advanced model comparison chart](results/advanced/comparison.png)
+
+## Final evaluation
+
+Model selection uses the four chronological validation windows, and the selected model is evaluated on the reserved January to November 2026 holdout period. The evaluation script saves both the evaluation and deployment model files and produces the January 2027 forecast.
+
+```powershell
+python final_evaluation.py
+python -m unittest discover -s tests -v
+```
+
+- [Final evaluation analysis](analysis/FINAL_EVALUATION.md)
+- [Final evaluation metrics](results/final/metrics.csv)
+- [Actual vs. predicted chart](results/final/actual_vs_predicted.png)
+- [January 2027 forecast](results/final/forecast.csv)
