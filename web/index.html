@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3">
+  <title>Serendib · Sri Lanka tourism forecasts</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#forecast"><img src="/mark.svg" width="40" height="40" alt="">Serendib</a>
+      <nav aria-label="Dashboard">
+        <a href="#forecast">Forecast</a>
+        <a href="#results">Test results</a>
+        <a href="#method">Data &amp; method</a>
+      </nav>
+      <span id="engine" class="engine">Loading model</span>
+    </div>
+  </header>
+
+  <div id="loading" class="wrap notice" role="status">Loading local forecasts…</div>
+  <noscript>Enable JavaScript in your browser to run Serendib.</noscript>
+  <main id="app" class="wrap" hidden>
+    <div class="page-top" id="top">
+      <div>
+        <p class="overline" id="kicker">Sri Lanka tourism</p>
+        <h1 id="title">Arrivals forecast</h1>
+      </div>
+      <label class="select-box" id="marketBox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
+        <span>Source market</span>
+        <select id="markets" aria-label="Source market"></select>
+      </label>
+    </div>
+
+    <section id="forecast" aria-label="Forecast">
+      <div class="grid">
+        <article class="panel hero">
+          <div class="row">
+            <h2 class="estimate-heading" id="estimateLabel">January 2027 estimate</h2>
+            <div class="ranges" role="group" aria-label="History range">
+              <button data-months="12" aria-pressed="true">1Y</button>
+              <button data-months="36" aria-pressed="false">3Y</button>
+              <button data-months="0" aria-pressed="false">All</button>
+            </div>
+          </div>
+          <div class="hero-line">
+            <strong id="estimate" aria-live="polite"></strong>
+            <span class="change" id="yearChange"></span>
+          </div>
+          <p class="muted" id="reference"></p>
+          <div class="plot" id="history" tabindex="0" role="group" aria-label="Arrivals history. Use left and right arrows to inspect months."></div>
+          <div class="legend">
+            <span>Recorded</span><span class="amber">Forecast</span>
+            <span id="inputKey" class="scenario-key" hidden>Scenario input</span>
+            <small id="gap"></small>
+          </div>
+        </article>
+
+        <aside class="scenario panel" aria-labelledby="whatIf">
+          <div class="row">
+            <h2 id="whatIf">What if?</h2>
+            <button id="reset" type="button" class="reset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 10a8.5 8.5 0 1 1 2 8"/></svg>Reset
+            </button>
+          </div>
+          <p class="help" id="explain"></p>
+          <div class="row input-line">
+            <label for="pct" id="changeLabel">November change</label>
+            <span class="entry">
+              <input type="number" min="-30" max="30" required step="1" id="pct" value="0" aria-describedby="status" autocomplete="off">
+              <span>%</span>
+            </span>
+          </div>
+          <input type="range" min="-30" max="30" step="1" id="shift" value="0" aria-label="Change the latest arrivals by a percentage">
+          <div class="ticks" aria-hidden="true"><span>−30%</span><span>0%</span><span>+30%</span></div>
+          <dl class="deltas">
+            <div><dt id="inputLabel">November input</dt><dd id="latest"></dd></div>
+            <div><dt>Base forecast</dt><dd id="original"></dd></div>
+            <div><dt>Forecast change</dt><dd id="delta"></dd></div>
+          </dl>
+          <div class="status" id="status" role="status"></div>
+        </aside>
+      </div>
+      <article class="panel ranking">
+        <div class="row tools">
+          <div>
+            <h2 id="rankTitle">Forecast by market</h2>
+            <p id="rankInfo" class="muted"></p>
+          </div>
+          <div class="actions">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5"/></svg>
+              <input type="search" id="search" aria-label="Search markets" placeholder="Search markets">
+            </label>
+            <button id="csv" class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+        <table class="market-table" aria-label="January forecast by market">
+          <thead><tr>
+            <th scope="col"><button data-sort="name">Source market</button></th>
+            <th scope="col"><button data-sort="forecast">Forecast</button></th>
+            <th scope="col" class="wide"><button data-sort="previous" id="priorMonth">Jan 2026</button></th>
+            <th scope="col"><button data-sort="yoy">YoY</button></th>
+            <th scope="col" class="wide">Share of total</th>
+          </tr></thead>
+          <tbody id="ranks"></tbody>
+        </table>
+        <div class="row tail"><span id="count"></span><button id="more"></button></div>
+      </article>
+    </section>
+
+    <section id="results" aria-label="Test results" hidden>
+      <article class="panel results-chart">
+        <div class="row tools">
+          <div><h2 id="testTitle">Actual vs predicted</h2><p class="muted" id="testRange"></p></div>
+          <label class="select-box method-select">
+            <span>Compare actuals with</span>
+            <select id="algorithm" aria-label="Forecast method"></select>
+          </label>
+        </div>
+        <div class="plot" id="backtest" tabindex="0" role="group" aria-label="Monthly test counts. Use left and right arrows to inspect a month."></div>
+        <div class="legend"><span>Recorded</span><span class="amber" id="methodKey"></span></div>
+        <dl id="scores" class="score-row"></dl>
+        <p class="muted" id="grain"></p>
+      </article>
+      <article class="panel comparison">
+        <div class="tools">
+          <h2>Model comparison</h2>
+          <p class="muted" id="compareNote"></p>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Model comparison. Scroll for more measures.">
+          <table>
+            <thead><tr><th>Method</th><th>Validation MAE</th><th>Test MAE</th><th>RMSE</th><th>WAPE</th><th>sMAPE</th><th>R²</th><th>Bias</th></tr></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <p class="note" id="resultNote"></p>
+      </article>
+    </section>
+
+    <section id="method" hidden aria-label="Data and method">
+      <div class="grid">
+        <article class="panel prose">
+          <h2>From monthly counts to a forecast</h2>
+          <ol class="steps">
+            <li><h3>Check the original counts</h3>
+              <p>Five <a href="https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries" target="_blank" rel="noopener">SLTDA workbooks</a> cover January 2022 to November 2026. Published totals confirmed two blanks as zero. All 59 monthly totals reconcile.</p>
+            </li>
+            <li><h3>Keep market groups consistent</h3>
+              <p>The 50 largest markets in 2022 keep their own series. All remaining countries form “Other markets”. Each forecast uses 15 months of observations and 18 predictors, including seasonal patterns and growth.</p>
+            </li>
+            <li><h3>Forecast two months ahead</h3>
+              <p>The starting estimate uses 80% of the same month last year and 20% of the last three months’ average. Extra Trees estimates a correction on the log scale. We apply half of the correction and convert back to arrivals.</p>
+            </li>
+            <li><h3>Choose settings before testing</h3>
+              <p>Four chronological validation windows determined the settings. The historical fit through November 2025 predicted January to November 2026 with updated inputs. A fresh fit on 2,193 examples through November 2026 powers the January 2027 outlook.</p>
+            </li>
+          </ol>
+        </article>
+        <aside class="panel explain">
+          <h2>Which inputs mattered?</h2>
+          <p>Average increase in test MAE after shuffling each group of inputs 25 times. Larger values indicate greater sensitivity.</p>
+          <div id="importance"></div>
+          <p>The seasonal estimate stayed fixed. Correlated inputs and the short test period limit interpretation.</p>
+        </aside>
+      </div>
+      <article class="panel limits">
+        <h2>Using the results</h2>
+        <p>Changing a November count recalculates all market forecasts because some predictors use national totals. Recorded history stays unchanged. This exercise measures model sensitivity and cannot establish cause and effect. Travel disruptions, policy changes and future flight capacity are outside the data.</p>
+        <p><a href="https://github.com/MohamedASHRIF/serendib-tourism-forecast/blob/main/data/processed/model_table.csv" target="_blank" rel="noopener">Model table ↗</a>
+          <a href="https://github.com/MohamedASHRIF/serendib-tourism-forecast/blob/main/analysis/FINAL_EVALUATION.md" target="_blank" rel="noopener">Evaluation notes ↗</a></p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap" id="footer" hidden><span>Sri Lanka Tourism Development Authority · Monthly arrivals</span><span id="cutoff"></span></footer>
+</body>
+</html>
