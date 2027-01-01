@@ -27,7 +27,7 @@ Each training window starts in May 2023. The latest available label is two month
 | February 2025 | 1,122 | April to July 2025 | 204 |
 | June 2025 | 1,326 | August to November 2025 | 204 |
 
-The four windows give 816 distinct validation observations. The script pools their predictions and selects the lowest MAE within each method. These scores help choose settings. A separate test on January to November 2026 will measure performance after model selection. December 2025 is excluded from fitting and validation because the January 2026 forecast can only use results through November 2025.
+The four windows give 816 distinct validation observations. The script pools their predictions and selects the lowest MAE within each method. These scores help choose settings. The [January to November 2026 test](FINAL_EVALUATION.md) measures performance after model selection. December 2025 is excluded from fitting and validation because the January 2026 forecast can only use results through November 2025.
 
 ## Models and rules
 
