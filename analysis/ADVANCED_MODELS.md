@@ -1,6 +1,6 @@
 # Advanced models for forecasting tourist arrivals
 
-Extra Trees recorded the lowest validation mean absolute error (MAE) across the eight methods. Its average miss was **631.01 arrivals per market per month**, compared with 685.99 for Random Forest, the strongest baseline. This reduced MAE by 8.01%. The gap between Extra Trees and CatBoost was only 9.27 arrivals, so it is worth checking how they performed in different periods.
+Extra Trees recorded the lowest validation mean absolute error (MAE) across the eight methods. Its average miss was **630.92 arrivals per market per month**, compared with 685.99 for Random Forest, the strongest baseline. This reduced MAE by 8.03%. The gap between Extra Trees and CatBoost was only 9.37 arrivals, so it is worth checking how they performed in different periods.
 
 ![Validation MAE for all eight methods](../results/advanced/comparison.png)
 
@@ -11,16 +11,16 @@ Each column uses the setting with the lowest pooled MAE for that method. Each pe
 | Validation period | Extra Trees | CatBoost | LightGBM | Random Forest |
 | --- | ---: | ---: | ---: | ---: |
 | Aug to Nov 2024 | 577.81 | 529.16 | 696.74 | 595.35 |
-| Dec 2024 to Mar 2025 | 689.43 | 737.74 | 757.34 | 718.73 |
-| Apr to Jul 2025 | 762.94 | 834.63 | 904.42 | 925.60 |
-| Aug to Nov 2025 | 493.86 | 459.62 | 477.59 | 504.28 |
-| All 816 predictions | 631.01 | 640.29 | 709.03 | 685.99 |
+| Dec 2024 to Mar 2025 | 689.49 | 737.74 | 757.34 | 718.73 |
+| Apr to Jul 2025 | 762.91 | 834.63 | 904.42 | 925.60 |
+| Aug to Nov 2025 | 493.48 | 459.62 | 477.59 | 504.28 |
+| All 816 predictions | 630.92 | 640.29 | 709.03 | 685.99 |
 
-CatBoost had the smaller error in the first and last periods. Extra Trees did better in the middle two periods and had lower MAE than Random Forest in all four. This makes Extra Trees the leading candidate for the next evaluation. The comparison covers 16 distinct months and does not establish how the ranking will change in a later year.
+CatBoost had the smaller error in the first and last periods. Extra Trees did better in the middle two periods and had lower MAE than Random Forest in all four. This comparison selected Extra Trees before the [final evaluation](FINAL_EVALUATION.md). The comparison covers 16 distinct months and does not establish how the ranking will change in a later year.
 
 ## Experimental design
 
-The same [18 predictors](../data/processed/FEATURES.md), market groups and [four time windows](BASELINES.md) are used for every learned model. The training cutoff precedes the first target of each window by two months. All 51 groups for a target month stay together. The first 2026 forecast could only use outcomes through November 2025, so the validation windows end there. **January to November 2026 remains reserved for the final test.**
+The same [18 predictors](../data/processed/FEATURES.md), market groups and [four time windows](BASELINES.md) are used for every learned model. The training cutoff precedes the first target of each window by two months. All 51 groups for a target month stay together. The first 2026 forecast could only use outcomes through November 2025, so the validation windows end there. **January to November 2026 was kept separate for the final test.**
 
 Each model predicts how much to adjust a seasonal estimate. That estimate combines 80% of the count from the same month last year with 20% of the recent three-month mean. The fitted target is the log ratio of actual to estimated arrivals after adding 10 to both. Each model uses seed 42. The comparison tries half and full log adjustments with each pair of settings, giving 12 candidates. Ranking uses pooled MAE on unrounded counts.
 
@@ -52,7 +52,7 @@ python train_advanced.py
 python -m unittest discover -s tests -v
 ```
 
-The [training script](../train_advanced.py) uses the [shared evaluation code](../evaluation.py). The [comparison script](../compare_models.py) creates the ranking and chart. Run the [tests](../tests/test_advanced.py) after training. The outputs are validation reports. Final model fitting and deployment come later.
+The [training script](../train_advanced.py) uses the [shared evaluation code](../evaluation.py). The [comparison script](../compare_models.py) creates the ranking and chart. Run the [tests](../tests/test_advanced.py) after training. The [evaluation script](../final_evaluation.py) uses these validation reports to select the model before scoring the test months.
 
 ## Sources and assistance
 
