@@ -8,7 +8,7 @@ For a tour operator planning two months ahead, the average Extra Trees forecast 
 
 The [baseline](BASELINES.md) and [advanced model](ADVANCED_MODELS.md) experiments tested three rules and 20 combinations of model settings and correction weights. All 23 candidates used the same four chronological validation windows. Each covered four months and 51 market groups. Each learned model corrected a seasonal estimate using the [same 18 inputs](../data/processed/FEATURES.md).
 
-The lowest pooled validation MAE decided the settings for each method. Among the three advanced methods, Extra Trees had the lowest MAE at 631.01 across 816 validation observations. It also ranked first across all eight methods. The selected settings were 180 trees, a maximum depth of 12, a minimum leaf size of 3, a feature fraction of 0.85 and a correction weight of 0.5. The script verifies and writes the [selection](../results/final/selection.csv) before reading the test data.
+The lowest pooled validation MAE decided the settings for each method. Among the three advanced methods, Extra Trees had the lowest MAE at 630.92 across 816 validation observations. It also ranked first across all eight methods. The selected settings were 180 trees, a maximum depth of 12, a minimum leaf size of 3, a feature fraction of 0.85 and a correction weight of 0.5. The script verifies and writes the [selection](../results/final/selection.csv) before reading the test data.
 
 | Purpose | Target months | Examples |
 | --- | --- | ---: |
@@ -44,7 +44,7 @@ Ridge had the lowest test MAE. Extra Trees had the lowest root mean squared erro
 
 ## Which inputs mattered?
 
-After scoring, the script shuffled each of six groups of related predictors together across the test rows 25 times, using seed 42. It kept the seasonal starting estimate fixed. Shuffling market growth increased MAE the most, by 49.73 arrivals on average. Calendar inputs came next at 35.51. The [permutation results](../results/final/importance.csv) show how sensitive the fitted correction was to those inputs. Correlations between predictors and unrealistic combinations after shuffling limit what can be inferred. These diagnostics did not change the model settings.
+After scoring, the script shuffled each of six groups of related predictors together across the test rows 25 times, using seed 42. It kept the seasonal starting estimate fixed. Shuffling market growth increased MAE the most, by 49.73 arrivals on average. Calendar inputs came next at 35.50. The [permutation results](../results/final/importance.csv) show how sensitive the fitted correction was to those inputs. Correlations between predictors and unrealistic combinations after shuffling limit what can be inferred. These diagnostics did not change the model settings.
 
 ## January 2027 forecast
 
