@@ -72,3 +72,9 @@ def forecast(bundle, panel):
                            forecast=float(estimate), same_month_last_year=previous,
                            change_pct=change))
     return sorted(result, key=lambda r: -r["forecast"])
+
+
+def forecast_in_panel_order(bundle, panel):
+    """Return raw forecasts in the same order as the latest panel row."""
+    values = {r["market"]: r["forecast"] for r in forecast(bundle, panel)}
+    return [values[name] for name in panel[max(panel)]]
