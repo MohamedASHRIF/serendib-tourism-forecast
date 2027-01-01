@@ -48,6 +48,19 @@ The chart compares 11 monthly observations for the selected market or national t
 
 Only load a trusted deployment pickle produced by the project. If the model or results are missing or stale, follow the [evaluation instructions](FINAL_EVALUATION.md) and restart the server. The app reads the processed data, the model and the final results. It does not require the original Excel files.
 
+## Portable offline copy
+
+Run these commands from the repository root after installing the usual requirements.
+
+```powershell
+.\.venv\Scripts\python.exe export_offline.py
+Invoke-Item .\dist\Serendib.html
+```
+
+[The exporter](../export_offline.py) verifies the dashboard data and saves the interface, fonts, observations, historical test predictions and fitted tree splits in one file. [The browser code](../web/offline.js) rebuilds the 18 inputs, traverses the 180 trees and replays the baseline against the saved predictions before displaying the results. Only the outbound source links need a connection. The file is a snapshot. Generate it again after changing the model, data or interface.
+
+The portable copy shows **Offline model**. The Python server shows **Local model**. In either version, selecting All markets and entering 10 gives a total of 264,051. The India row then shows 57,477. Select India first and enter 10 to change only that market and obtain 57,530. The national predictors differ between these two cases.
+
 ## Data and credits
 
 Figures come from the [Sri Lanka Tourism Development Authority](https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries). The interface uses locally bundled DM Sans under the [SIL Open Font License](../web/fonts/OFL.txt). OpenAI ChatGPT assisted with the application code, interface design, testing and documentation.
