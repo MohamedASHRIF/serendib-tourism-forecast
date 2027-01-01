@@ -14,3 +14,4 @@ data/raw/
 *.pdf
 *.docx
 *.pptx
+/dist/
