@@ -48,7 +48,7 @@ After scoring, the script shuffled each of six groups of related predictors toge
 
 ## January 2027 forecast
 
-After testing, a fresh Extra Trees model used all 2,193 labelled rows, including December 2025 and the 2026 observations. Using data through November 2026, it forecasts **261,184 arrivals** in January 2027, down 5.82% from 277,327 in January 2026. The estimate for India is 56,908. The [forecast table](../results/final/forecast.csv) keeps all 51 estimates at full precision. Round the total after summing. These are planning estimates. The available history excludes December 2026, and January 2027 has no observed outcome in this dataset.
+After testing, a fresh Extra Trees model used all 2,193 labelled rows, including December 2025 and the 2026 observations. Using data through November 2026, it forecasts **261,180 arrivals** in January 2027, down 5.82% from 277,327 in January 2026. The estimate for India is 56,929. The [forecast table](../results/final/forecast.csv) keeps all 51 estimates at full precision. Round the total after summing. These are planning estimates. The available history excludes December 2026, and January 2027 has no observed outcome in this dataset.
 
 ## Reproduce
 
