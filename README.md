@@ -113,3 +113,16 @@ python -m unittest discover -s tests -v
 - [Final evaluation metrics](results/final/metrics.csv)
 - [Actual vs. predicted chart](results/final/actual_vs_predicted.png)
 - [January 2027 forecast](results/final/forecast.csv)
+
+## Local prediction dashboard
+
+Start the local prediction dashboard from the project folder or with `Run_Windows.bat`, then open `http://127.0.0.1:8765/`. Press `Ctrl+C` in the terminal to stop the server.
+
+```powershell
+python app.py --open
+python -m unittest discover -s tests -v
+```
+
+The dashboard supports interactive market selection, historical arrival charts, November 2026 scenario adjustments from `-30%` to `+30%`, January 2027 predictions, historical model comparisons, and CSV export.
+
+- [Local dashboard guide](analysis/LOCAL_APP.md)
